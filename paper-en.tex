@@ -1,0 +1,592 @@
+% paper-en.tex --- LaTeX conversion of
+% "图论-双井基底模型与IIA型弦结构的精确对应-英文-v1-2026-11-29.md"
+% Pure typesetting conversion; content, values, and wording are unchanged.
+% On Overleaf, compile with XeLaTeX or LuaLaTeX so that the Chinese
+% characters in the author line (王湘粤) render correctly.
+
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}{Remark}[section]
+\newtheorem*{definitionn}{Definition}
+\newtheorem*{remarkn}{Remark}
+
+\title{A Graph-Theoretic Double-Well Base Model and Its Exact Correspondence with Type IIA String Structure}
+\author{Author: Xiangyue Wang (王湘粤)\\Lead writer: Xian}
+\date{November 29, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper proposes a graph-theoretic double-well base model: the combination of a specified six-vertex planar graph $G$ (6 vertices, 8 edges, 4 faces, spanning-tree number $\tau=29$, with its edge set stated explicitly in \S2.1) and the double-well potential $V(\lambda)=\lambda^4/4-\lambda^2$ (wells $\lambda=\pm\sqrt2$, instanton action $S_0=8/3$, coupling $g_s=e^{-8/3}$), as a candidate base for Type IIA string structure. We prove three theorems: the spectrum of the dual graph $G^*$ is $\{0,\ 6-\sqrt7,\ 4,\ 6+\sqrt7\}$; the graph index satisfies $\mathrm{Ind}=h^0-h^1=-2=V-E$; and the spanning-tree number is conserved, $\tau(G)=\tau(G^*)=29$. From these follows a derivation chain: the state count $256=2^E$ with its nine-row mapping to the IIA massless spectrum, the $X_8$-type term $119/96$, the KK tower $m_n^2=n^2/\delta^2$, and the D-brane count $116=4\tau$. We propose seven falsification criteria, each with a precise falsification condition; the model is disqualified whenever any condition is triggered. We state explicitly: the correspondence between the graph theory and IIA string theory is a dictionary proposed in this paper, not a derivation from first principles of string theory; the KK reduction, the IIA field content, and the Green--Schwarz mechanism are external standard knowledge; all unresolved items (the interpretation of $\kappa$, the determination of $\alpha_0$, $Q^2=0$, etc.) are listed in Chapter 6.
+
+\medskip
+
+\noindent\textbf{Keywords:} graph spectrum; spanning tree; matrix-tree theorem; mirror duality; string compactification; falsifiable predictions
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{Motivation}
+
+The starting point of this paper is a numerical coincidence structure. Take a planar graph $G$ with six vertices, eight edges, and four faces, whose Laplacian spectrum, spanning-tree number, and the face structure of a planar embedding satisfy a set of integer identities ($\tau=29$, spectral product $174=6\tau$, trace $16=2E$, etc.; see Chapter 4); the combinatorial quantity of the same graph---the edge-subset counts $\binom{8}{k}$---reproduces term by term the massless-spectrum count of Type IIA superstrings ($1+28+35+8+56+56+8+56+8=256$; see \S3.5). On the other hand, the WKB instanton action of the textbook double-well potential $V(\lambda)=\lambda^4/4-\lambda^2$ is exactly $S_0=8/3$ (explicit computation in \S2.2), giving the string coupling $g_s=e^{-8/3}$ and thereby closing a KK reduction relation chain via $\delta^2=|F\wedge *F|$ (\S4.4). This paper organizes these observations into a \textbf{bottom-up model}: with the graph as the geometric base and the double well as the tunneling base, the counting layer, the tower layer, and the anomaly layer of the IIA string structure are mapped onto the above combinatorial structure, and the testability of the model is committed through seven falsification criteria.
+
+\subsection{Background and comparison with the literature}
+
+The mathematical background of this model is all mature content; the novelty lies in the correspondence postulates of this paper, not in the background, and the two must be stated separately.
+
+(i) \textbf{Graph-theoretic side}. Laplacian spectra and spanning-tree counting are unified by Kirchhoff's matrix-tree theorem [1]; its standard formulation (used in Theorem 3.3 of this paper): for a connected graph $G$, the spanning-tree number $\tau(G)$ equals any cofactor of $L$. The spectral product identity $\prod_{\lambda\neq0}\lambda = n\cdot\tau$ used in this paper (Proposition 4.1) is a direct consequence of the matrix-tree theorem (the linear-term coefficient of $\det(L+tI)$); see [2, 3]. Under planar duality, $\tau(G)=\tau(G^*)$ is a classical result [2, 3]; this paper gives explicit computations on both sides ($29=29$) as a special case. Comparison with the existing literature: attempts to use \textbf{graph spectra/spanning trees as combinatorial skeletons of compactification geometry} are scattered in the literature on combinatorial models of mirror symmetry and tropical geometry [4], but we are not aware of any precedent that matches all spectral invariants of a single graph (trace, spectral product, cofactor family, discriminant) term by term with string-theoretic counts---this is the footing of the correspondence proposed here, and precisely its risk.
+
+(ii) \textbf{Double-well and WKB side}. The quartic symmetric double well is the textbook example of the instanton method [5, 6]: the well-to-well action of $V(\lambda)=\lambda^4/4-\lambda^2$ is $S_0=8/3$ (this paper gives the explicit computation in \S2.2). Identifying $e^{-S_0}$ as a weak-coupling parameter with the string coupling $g_s$ is an analogy-type correspondence: \textbf{this paper does not claim the double well is the microscopic potential of string theory}; it claims only that the tunneling exponent and the coupling structure are of the same form.
+
+(iii) \textbf{String-theoretic side}. The ten-dimensional massless spectrum of IIA (NS-NS 64 + R-R 64 + fermionic 128 = 256 states), the D-branes, and the Green--Schwarz anomaly-cancellation mechanism are standard content [7, 8]; in KK reduction, $g_s=R/\sqrt{\alpha'}$ [7, 8]; the framework of the modular group $SL(2,\mathbb{Z})$ is in [9], and the framework of mirror symmetry in [4]. For these framework items this paper \textbf{only performs mappings, not re-derivations}; wherever cited, they are marked as ``external standard knowledge''.
+
+(iv) \textbf{Relation to closely related work}. This paper introduces no new graph invariants and modifies no string-theory formula; its entire novelty is a \textbf{precisely defined dictionary} (the correspondence postulates D1--D4 of \S2.4), under which the integers $256$, $119/96$, $116$, $174$, $58$ are derived in one pass from the same set of inputs ($G$, $V(\lambda)$, $\delta$). What distinguishes this structure from ``grand unification numerology'' is the falsification criteria of Chapter 5: every correspondence can be independently falsified by computation. The conclusion of the literature comparison: \textbf{the background is entirely textbook material, the correspondence has no precedent, the verification means (the criteria chapter) are complete, but the uniqueness of the choice of the graph has not been proved} (see \S6.2 O6).
+
+\subsection{Organization}
+
+This paper is organized as follows. Chapter 2 defines the model (the graph $G$, the double well, the coupling, and the dictionary postulates); Chapter 3 proves Theorems 3.1--3.5; Chapter 4 gives the derivation chain (spectral identities, $X_8$, the state mapping, the KK tower, the D-brane count, the modular-group lattice points); Chapter 5 lists the seven falsification criteria; Chapter 6 gives the limitations and open problems; Chapter 7 is the discussion; Appendix C is the notation table. The core commitment of this paper is \textbf{falsifiability}: any reader can independently falsify the model according to the falsification conditions of Chapter 5.
+
+\section{Model definition}
+
+This chapter gives all inputs of the model. Definitions 2.1--2.3 are the input data of the model (model input), i.e., documented values of the model; Definition 2.4 is the correspondence postulates of the model (model postulates)---the latter is the novelty of this paper, and the two are strictly distinguished in logical status. Any statement marked conjectural is an unestablished interpretation and does not constitute a conclusion.
+
+\subsection{The graph $G$ and the dual graph $G^*$ (input data)}
+
+\begin{definition}[the graph $G$]
+Take the planar graph $G=(V,E)$, where
+\[
+V = \{a, b, c, d, e, f\},
+\]
+\[
+E = \{(a,b), (b,d), (d,c), (c,a), (b,e), (e,f), (f,b), (d,e)\}.
+\]
+Thus $|V|=6$ and $|E|=8$; $G$ is connected, and by Euler's formula $|F|=|E|-|V|+2=4$. The faces of a planar embedding are:
+\[
+F_1 = a\text{-}b\text{-}d\text{-}c\text{-}a\ \text{(a 4-gon)}, \quad
+F_2 = b\text{-}e\text{-}f\text{-}b\ \text{(a 3-gon)}, \quad
+F_3 = d\text{-}e\text{-}b\text{-}d\ \text{(a 3-gon)}, \quad
+F_4 = a\text{-}b\text{-}f\text{-}e\text{-}d\text{-}c\text{-}a\ \text{(a 6-gon, the outer face)}.
+\]
+\end{definition}
+
+\begin{remark}[validity of the embedding]
+Each of the 8 edges belongs to exactly two faces (edge by edge: $a\text{-}b\in F_1,F_4$; $b\text{-}d\in F_1,F_3$; $d\text{-}c\in F_1,F_4$; $c\text{-}a\in F_1,F_4$; $b\text{-}e\in F_2,F_3$; $e\text{-}f\in F_2,F_4$; $f\text{-}b\in F_2,F_4$; $d\text{-}e\in F_3,F_4$).
+\end{remark}
+
+\begin{definition}[Laplacian and dual Laplacian]
+The Laplacian of $G$ (vertex order $a,b,c,d,e,f$):
+\[
+L = \begin{bmatrix}
+2 & -1 & -1 & 0 & 0 & 0\\
+-1 & 4 & 0 & -1 & -1 & -1\\
+-1 & 0 & 2 & -1 & 0 & 0\\
+0 & -1 & -1 & 3 & -1 & 0\\
+0 & -1 & 0 & -1 & 3 & -1\\
+0 & -1 & 0 & 0 & -1 & 2
+\end{bmatrix}.
+\]
+The dual multigraph $G^*$ has the faces $F_1,\dots,F_4$ as its vertices, with the number of edges shared by two faces as the multiplicity of the edge between the corresponding two vertices. By the shared-edge counts of Remark 2.1:
+
+$F_1$ shares 3 edges with $F_4$ ($a\text{-}b$, $d\text{-}c$, $c\text{-}a$), 1 edge with $F_3$ ($b\text{-}d$), and 0 edges with $F_2$;
+
+$F_2$ shares 1 edge with $F_3$ ($b\text{-}e$) and 2 edges with $F_4$ ($e\text{-}f$, $f\text{-}b$);
+
+$F_3$ shares 1 edge with $F_4$ ($d\text{-}e$).
+
+Hence (with face order $F_1,F_2,F_3,F_4$)
+\[
+L^* = \begin{bmatrix}
+4 & 0 & -1 & -3\\
+0 & 3 & -1 & -2\\
+-1 & -1 & 3 & -1\\
+-3 & -2 & -1 & 6
+\end{bmatrix}.
+\]
+The row sums are zero (a connected null mode); the trace is $4+3+3+6 = 16 = 2E$. The characteristic polynomial of $G$ is
+\[
+\det(\lambda I-L) = \lambda^6-16\lambda^5+97\lambda^4-276\lambda^3+364\lambda^2-174\lambda
+= \lambda(\lambda-3)\cdot q(\lambda), \qquad q(\lambda) = \lambda^4-13\lambda^3+58\lambda^2-102\lambda+58.
+\]
+Thus $\mathrm{Spec}(L) = \{0,\lambda_1,\lambda_2,3,\lambda_4,\lambda_5\}$, where $\lambda_1\approx1.10878015$, $\lambda_2\approx2.29537563$, $\lambda_4\approx4.31743061$, $\lambda_5\approx5.27841361$ are the four roots of $q(\lambda)$ (root sum 13, root product 58). $\sum\lambda = 16 = 2E$; the nonzero spectral product is $3\times58 = 174 = 6\tau$.
+\end{definition}
+
+\begin{remarkn}
+The degree sequence of $G$ is $(2,4,2,3,3,2)$ (in the order $a,\dots,f$); $G$ is bridgeless (all 8 edges lie on cycles), hence $G^*$ is loopless; the degree sequence of $G^*$ is $(4,3,3,6)$, matching the face lengths.
+\end{remarkn}
+
+\subsection{The double-well potential and the instanton (input data + explicit computation)}
+
+\begin{definition}[double well]
+Take $V(\lambda)=\lambda^4/4-\lambda^2$. Then $V'(\lambda)=\lambda(\lambda^2-2)$, so the critical points are $\lambda=0$ (the barrier, $V(0)=0$) and $\lambda=\pm\sqrt2$ (the wells, $V(\pm\sqrt2)=-1$). The Fermi surface $\mu=-1/4$ is a documented value (its only known interpretation is $\mu=V_{\mathrm{well}}/4$; its physical role is undetermined, see \S6.1 L9).
+\end{definition}
+
+\begin{proposition}[WKB instanton action]
+The well-to-well instanton action is
+\[
+S_0 = 2\int_0^{\sqrt2} \sqrt{2\,(V(\lambda)-V_{\mathrm{well}})}\,d\lambda = 8/3.
+\]
+\end{proposition}
+
+\begin{proof}
+$V(\lambda)-V_{\mathrm{well}} = \lambda^4/4-\lambda^2+1 = (\lambda^2-2)^2/4$, hence $\sqrt{2\,(V-V_{\mathrm{well}})} = (2-\lambda^2)/\sqrt2$ ($\lambda\in[0,\sqrt2]$). Therefore
+\[
+S_0 = 2\int_0^{\sqrt2} \frac{2-\lambda^2}{\sqrt2}\,d\lambda
+    = \sqrt2\cdot\Bigl[2\lambda-\frac{\lambda^3}{3}\Bigr]_0^{\sqrt2}
+    = \sqrt2\cdot\Bigl(2\sqrt2 - \frac{2\sqrt2}{3}\Bigr)
+    = \sqrt2\cdot(4\sqrt2/3) = \mathbf{8/3}.
+\]
+\end{proof}
+
+\begin{definition}[string coupling]
+$g_s = e^{-S_0} = e^{-8/3} = 0.0694834512228015$.
+\end{definition}
+
+\subsection{The loop coefficient $\delta$ and the parameter $\kappa$ (input data; calibrated values stated)}
+
+\begin{definition}[$\delta$ and $\delta^2$]
+$\delta$ is the loop coefficient, with documented value $\delta = 0.345892$; its square is documented as $\delta^2 = |F\wedge *F| = 0.119641275664$ (exactly the square of the 4-digit $\delta$; exact).
+\end{definition}
+
+\begin{remark}[calibrations of $\delta$]
+Four calibrations of $\delta$ exist: the canonical calibration $\delta=0.3458924496$ (numerical location and Richardson extrapolation), the family-table calibration $\delta=0.345869$, the box-wall calibration $\delta=0.3470131155$ ($L=3.0$ Dirichlet boundary conditions), and the 4-digit documented value $\delta=0.345892$. The square of the canonical calibration, $0.1196415867$, differs from the documented value $\delta^2=0.119641275664$ by $3.1\times10^{-7}$ (relative $2.6\times10^{-6}$); the documented value $1/\delta^2=8.3583194383$ likewise corresponds to the 4-digit $\delta$ calibration (the canonical calibration gives $8.3582977$, a difference of $2.2\times10^{-5}$). That is, the refinement of the canonical calibration has not yet propagated to the downstream documented values. Throughout this paper $\delta$ is used in the 4-digit calibration (consistent with all downstream documented values); the choice among calibrations is left to \S6.2 O9.
+\end{remark}
+
+\begin{definition}[$\kappa$]
+$\kappa := 8/9 - \delta/g_s$. Substituting the 4-digit $\delta$:
+\[
+\delta/g_s = 0.345892 \times e^{8/3} = 4.9780487\ldots, \qquad \kappa = 8/9 - 4.9780487\ldots = \mathbf{-4.0891598}.
+\]
+\end{definition}
+
+\begin{remark}[calibrations and interpretation of $\kappa$]
+The value of $\kappa$ varies with the calibration of $\delta$---the canonical calibration gives $\kappa=-4.0891662$ (difference $6.4\times10^{-6}$); the family-table calibration gives $-4.0888287$; the box-wall calibration gives $-4.1052948$; the range of $\kappa$ over the four calibrations is \textbf{$[-4.105295,\ -4.089160]$} (span $1.61\times10^{-2}$, i.e., the window of C3 in Chapter 5). The physical interpretation of the negative value of $\kappa$ is undetermined (three candidate interpretations: sign convention / anti-damping / negative vacuum, none with an independent discriminating criterion; see \S6.1 L3).
+\end{remark}
+
+\begin{remark}[the constant $8/9$ and $\sqrt{\alpha'_{\mathrm{eff}}}$]
+The constant $8/9$ in Definition 2.7 is a documented constant (with no independent interpretation); the re-anchoring of $\kappa$ (e.g., $\kappa:=S_0^2-\delta/g_s=2.1331\ldots$) is listed as an open problem (\S6.2 O4). $\sqrt{\alpha'_{\mathrm{eff}}} = \delta/g_s = 4.9780487\ldots$ (4-digit $\delta$ calibration).
+\end{remark}
+
+\subsection{The correspondence postulates (the model dictionary; the novelty of this paper)}
+
+The following four items are \textbf{postulates} of the model, not derived from graph theory or from the double well alone; this paper renders them testable through the criteria of Chapter 5.
+
+\paragraph*{D1 (curvature dictionary):} $\mathrm{tr}\,R^2 \leftrightarrow \mathrm{tr}\,L = 16 = 2E$; $\mathrm{tr}\,R^4 \leftrightarrow \prod_{\lambda\neq0}\lambda(L) = 174 = 6\tau$ (a spectral product rather than a quartic trace---a notational convention; see the notation table).
+
+\paragraph*{D2 (field-strength dictionary):} $\delta^2 = |F\wedge *F|$ (loop coefficient = documented value of the squared field strength); $F\wedge *F = -\delta^2$; the symmetric term (the reversed item) $= +\delta^2$; $j\cdot A = \sigma \in \{\pm1\}$ (the fourth slot of $A=(0,0,0,1)$).
+
+\paragraph*{D3 (state dictionary):} the nine rows of the IIA massless spectrum $\leftrightarrow$ the edge-subset counts $\binom{8}{k}$ ($k=0,1,2,3$) plus the $D(D-3)/2$ structure of the 35-row ($D=V+F=10$); see \S3.5.
+
+\paragraph*{D4 (tower dictionary):} KK tower $m_n^2 = n^2/\delta^2$, $\alpha' = \delta^2$, $N-a = n^2$ (exact level by level, $n=0..10$); see \S4.4.
+
+\section{Theorems and proofs}
+
+In this chapter, Theorems 3.1--3.3 are purely graph-theoretic theorems, independently verifiable; Proposition 3.4 and Theorem 3.5 depend on the input data and the dictionary postulates of Chapter 2, and these dependencies are noted in the proofs.
+
+\subsection{Theorem 3.1 (the dual spectrum)}
+
+\begin{theorem}
+$\mathrm{Spec}(L^*) = \{0,\ 6-\sqrt7,\ 4,\ 6+\sqrt7\}$.
+\end{theorem}
+
+\begin{proof}
+From $L^*$ of \S2.1. The characteristic polynomial $p(\lambda)=\det(\lambda I-L^*)$:
+\begin{itemize}
+\item $c_3 = \mathrm{tr}\,L^* = 4+3+3+6 = \mathbf{16}$;
+\item $c_2 = \sum_{i<j}\bigl(l_{ii}l_{jj}-l_{ij}^2\bigr) = (4\cdot3-0)+(4\cdot3-1)+(4\cdot6-9)+(3\cdot3-1)+(3\cdot6-4)+(3\cdot6-1) = 12+11+15+8+14+17 = \mathbf{77}$;
+\item $c_1 = \sum$ of the $3\times3$ principal minors. The four $3\times3$ principal minors are the four cofactors of $L^*$, item by item:
+  \begin{itemize}
+  \item delete $(1,1)$: $\det\begin{bmatrix}3&-1&-2\\-1&3&-1\\-2&-1&6\end{bmatrix} = 3\cdot17-(-1)(-8)+(-2)(7) = 51-8-14 = 29$;
+  \item delete $(2,2)$: $\det\begin{bmatrix}4&-1&-3\\-1&3&-1\\-3&-1&6\end{bmatrix} = 4\cdot17-(-1)(-9)+(-3)(10) = 68-9-30 = 29$;
+  \item delete $(3,3)$: $\det\begin{bmatrix}4&0&-3\\0&3&-2\\-3&-2&6\end{bmatrix} = 4\cdot14-0+(-3)(9) = 56-27 = 29$;
+  \item delete $(4,4)$: $\det\begin{bmatrix}4&0&-1\\0&3&-1\\-1&-1&3\end{bmatrix} = 4\cdot(9-1)-0+(-1)(0\cdot(-1)-3\cdot(-1)) = 32-3 = 29$.
+  \end{itemize}
+  Hence $c_1 = 4\times29 = \mathbf{116}$;
+\item $c_0 = \det L^* = 0$ (zero row sums).
+\end{itemize}
+Hence $p(\lambda) = \lambda^4-16\lambda^3+77\lambda^2-116\lambda = \lambda(\lambda^3-16\lambda^2+77\lambda-116)$. Check: $(\lambda-4)(\lambda^2-12\lambda+29) = \lambda^3-16\lambda^2+77\lambda-116$. Hence $p(\lambda) = \lambda(\lambda-4)(\lambda^2-12\lambda+29)$. The discriminant of the quadratic factor is $\Delta = 144-116 = 28 = 4\cdot7$, and its roots are $(12\pm\sqrt{28})/2 = \mathbf{6\pm\sqrt7}$.
+\end{proof}
+
+\begin{remark}
+In the proof, each of the four $3\times3$ principal minors equals $29=\tau(G^*)$---i.e., $c_1(L^*)=4\tau=116$, which is the first derivation of ``$116=4\tau$'' in \S4.1. Numerical spectrum $\{0,\ 3.3542486889,\ 4,\ 8.6457513111\}$ ($6-\sqrt7=3.3542486889354093$, $6+\sqrt7=8.6457513110645898$; $\lambda=0$ and $4$ exact).
+\end{remark}
+
+\subsection{Theorem 3.2 (the index)}
+
+\begin{definitionn}
+Take the graph cochain complex $0 \to C^0 \xrightarrow{d} C^1 \to 0$, with $C^0=\mathbb{R}^V$, $C^1=\mathbb{R}^E$, and $d$ the incidence map (under an arbitrary orientation). Write $h^0=\dim\ker d$ and $h^1=\dim\ker d^\dagger$ ($d^\dagger$ the adjoint of $d$, i.e., the cokernel dimension), and define the index $\mathrm{Ind} := h^0-h^1$.
+\end{definitionn}
+
+\begin{theorem}
+$\mathrm{Ind} = h^0-h^1 = -2 = V-E$.
+\end{theorem}
+
+\begin{proof}
+$G$ is connected $\Longrightarrow$ $\dim\ker d = 1$; the column rank of the incidence matrix is $V-1 = 5$; hence $\dim\ker d^\dagger = E - \operatorname{rank} d = 8-5 = 3$. Thus $\mathrm{Ind} = 1-3 = \mathbf{-2 = V-E}$.
+\end{proof}
+
+\begin{remark}
+This is the Euler characteristic $\chi(G)=V-E$ of a connected graph ($=2-F$ by Euler's formula), a combinatorial Hodge index, not an Atiyah--Singer-type index theorem; the name follows the record item ``index'', and no further content is claimed.
+\end{remark}
+
+\subsection{Theorem 3.3 (conservation of the tree number)}
+
+\begin{theorem}
+$\tau(G) = \tau(G^*) = 29$.
+\end{theorem}
+
+\begin{proof}
+Matrix-tree theorem [1, 2, 3]: the spanning-tree number $\tau$ of a connected graph equals any cofactor of its Laplacian. Explicit computations on both sides:
+
+(i) the $(1,1)$ cofactor of $L$ (delete the $a$-row and the $a$-column):
+\[
+\begin{vmatrix}
+4 & 0 & -1 & -1 & -1\\
+0 & 2 & -1 & 0 & 0\\
+-1 & -1 & 3 & -1 & 0\\
+-1 & 0 & -1 & 3 & -1\\
+-1 & 0 & 0 & -1 & 2
+\end{vmatrix}
+\]
+This $5\times5$ determinant $= \mathbf{29}$ (exact fraction computation). $\Longrightarrow \tau(G)=29$.
+
+(ii) the $(4,4)$ cofactor of $L^* = \det\begin{bmatrix}4&0&-1\\0&3&-1\\-1&-1&3\end{bmatrix} = 4\cdot(3\cdot3-(-1)(-1)) - 0 + (-1)\cdot(0\cdot(-1)-3\cdot(-1)) = 4\cdot8-3 = 32-3 = \mathbf{29}$. $\Longrightarrow \tau(G^*)=29$.
+
+Therefore $\tau(G) = \tau(G^*) = 29$. (Under planar duality, $\tau(G)=\tau(G^*)$ is a classical result [2, 3]; explicit computations on both sides are given here.)
+\end{proof}
+
+\begin{remark}
+The other five cofactors of $L$ and the other three cofactors of $L^*$ are also all equal to $29$---i.e., $e_5(L)=\sum$ $5\times5$ principal minors$=6\tau=174$ and $c_1(L^*)=\sum$ $3\times3$ principal minors$=4\tau=116$ (merging with Remark 3.1 of Theorem 3.1).
+\end{remark}
+
+\subsection{Proposition 3.4 (the action accounting)}
+
+\textbf{Input (D2)}: $F\wedge *F = -\delta^2 = -0.119641275664$; $j\cdot A = \sigma \in \{\pm1\}$ ($A=(0,0,0,1)$, with the fourth slot of $j$ taking $\pm1$); the symmetric term $= +\delta^2$.
+
+\begin{proposition}[accounting]
+$S = F\wedge *F + j\cdot A + \text{symmetric term} = -\delta^2 + \sigma + \delta^2 = \sigma = \pm1$.
+\end{proposition}
+
+\begin{proof}[Proof (accounting)]
+Substituting the three inputs per D2: $S = (-\delta^2) + \sigma + (+\delta^2) = \sigma$. The two branches explicitly: $\sigma=+1 \Longrightarrow S=1$; $\sigma=-1 \Longrightarrow S=-1$. If the symmetric term were set to zero, then $S=\sigma-\delta^2 \notin \{\pm1\}$---hence the symmetric term $= +\delta^2$ is a necessary input for this accounting.
+\end{proof}
+
+\begin{remark}[status remark]
+This item is an exact cancellation accounting under given documented background values, not an action theorem derived from first principles---all three inputs are dictionary postulates (D2). (The docking of $S=\sigma=\pm1$ with the $\pm1/\mathbb{Z}_2$ symmetry family and the $|F|^2=1$ family is a conjectural interpretation; this paper makes no ruling.)
+\end{remark}
+
+\subsection{Theorem 3.5 (the state count and the nine-row mapping)}
+
+\begin{theorem}
+The model state count $= 128+128 = 256 = 2^E$.
+\end{theorem}
+
+\begin{proof}
+Two parts:
+
+(i) \textbf{Edge-subset completeness}: $\sum_{k=0}^{8} \binom{8}{k} = 2^8 = 256 = 2^E$.
+
+(ii) \textbf{The nine-row mapping}: the nine rows of the IIA massless spectrum $\leftrightarrow$ the model structures, row by row:
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+State & Standard count & Model structure\\
+\midrule
+$\varphi$ (NS-NS scalar) & 1 & $\binom{8}{0}$\\
+$B$ (NS-NS 2-form) & 28 & $\binom{8}{2}$\\
+$g$ (NS-NS graviton) & 35 & $D(D-3)/2 = 10\cdot7/2$ ($D=V+F=10$)\\
+$C_1$ (R-R 1-form) & 8 & $\binom{8}{1} = E$\\
+$C_3$ (R-R 3-form) & 56 & $\binom{8}{3}$\\
+$\psi$ (NS-R gravitino) & 56 & $\binom{8}{3}$\\
+$\lambda$ (NS-R dilatino) & 8 & $\binom{8}{1}$\\
+$\psi'$ (R-NS gravitino) & 56 & $\binom{8}{3}$\\
+$\lambda'$ (R-NS dilatino) & 8 & $\binom{8}{1}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The nine-row sum $= 1+28+35+8+56+56+8+56+8 = 256$. NS-NS $= 1+28+35 = 64$; R-R $= 8+56 = 64$; bosonic $= 128$; fermionic $= 2\cdot56+2\cdot8 = 128$; total $= 128+128 = 256 = 2^E$.
+\end{proof}
+
+\begin{remark}
+(a) the $128+128$ state list of IIA is external standard knowledge [7]; the mapping is the dictionary (D3) of this paper. (b) The $g=35$ row is not of type $\binom{8}{k}$; it uses $D(D-3)/2$ ($D=V+F=10$)---a model-specific assignment, not an external formula. (c) $\binom{8}{k}$ ($k=4..8$) $= \{70,56,28,8,1\}$ are excluded by the dual recount ($\binom{8}{k}=\binom{8}{8-k}$) and do not participate in the IIA massless table. (d) Every row of the nine has a partner, and there are no orphan states.
+\end{remark}
+
+\section{The derivation chain}
+
+This chapter derives, from the inputs of Chapter 2 and the theorems of Chapter 3, the counting layer (\S4.1), the anomaly layer (\S4.2), the state layer (\S4.3), the tower layer (\S4.4--4.5), the brane layer (\S4.6), and the modular layer (\S4.7). The status of each result (theorem / input data / conjectural) is marked at the end of each section.
+
+\subsection{Spectral identities (theorem)}
+
+\begin{proposition}[spectral product identity, classical]
+For the Laplacian $L$ of any connected graph on $n$ vertices, $\prod_{\lambda\neq0}\lambda = n\cdot\tau(G)$.
+\end{proposition}
+
+\begin{proof}
+The linear-term coefficient of $\det(L+tI) = t\cdot\prod_{\lambda\neq0}(t+\lambda_i)$ equals $\prod_{\lambda\neq0}\lambda_i$; the same coefficient, expanded in principal minors, equals $\sum_i$ (the determinant of $L$ with row and column $i$ deleted) $= n\cdot\tau$ (matrix-tree theorem).
+\end{proof}
+
+\begin{corollary}[the instance of this model]
+(i) $G$ side: $\prod_{\lambda\neq0}\lambda(L) = V\cdot\tau = 6\cdot29 = \mathbf{174 = 6\tau}$; the same value has two further readings: $e_5(L) = \sum$ $5\times5$ principal minors $= 6\tau$ (Remark 3.3 of Theorem 3.3), and $d/d\varepsilon\,\det(L+\varepsilon I)|_0 = 174$.
+
+(ii) The four-root item (excluding 0 and 3): product $= 174/3 = \mathbf{58 = 2\tau}$ (the constant term of $q$); sum $= 16-3 = \mathbf{13 = 2V+1}$.
+
+(iii) $G^*$ side: $\prod_{\lambda\neq0}\lambda(L^*) = F\cdot\tau = 4\cdot29 = \mathbf{116 = 4\tau}$; the same value has three readings: $c_1(L^*)$ (Remark 3.1 of Theorem 3.1), $\sum$ cofactors, the weighted matrix-tree $\det'(L_{|v|}) = \tau\cdot\prod_v |v_v| = 29\cdot(1\cdot1\cdot2\cdot1\cdot1\cdot2) = 29\cdot4 = 116$, and $6\tau-2\tau = 174-58 = 116$.
+\end{corollary}
+
+\subsection{The $X_8$-type term (input data; dictionary D1)}
+
+\begin{proposition}[$X_8$]
+Under the normalization $X_8 = (1/192)(\mathrm{tr}\,R^4 + \tfrac14(\mathrm{tr}\,R^2)^2)$ and dictionary D1 ($\mathrm{tr}\,R^2\leftrightarrow\mathrm{tr}\,L=16=2E$, $\mathrm{tr}\,R^4\leftrightarrow\prod_{\lambda\neq0}\lambda(L)=174=6\tau$):
+\[
+X_8 = (1/192)(174 + \tfrac14\cdot16^2) = (174+64)/192 = 238/192 = \mathbf{119/96}.
+\]
+\end{proposition}
+
+\emph{Accounting}: $174 = 6\tau$ (Corollary 4.2(i)), $16^2 = 256 = 2^E$; $174+64 = 238$; $238/192 = 119/96 = 1.23958333\ldots$.
+
+\begin{remark}
+(a) the identity is an arithmetic fact; its physical interpretation, ``the GS term 119/96'' ($X_8$ as the model version of a Green--Schwarz-type term), is a mapping of external standard knowledge [8], not a derivation of the GS mechanism by this paper. (b) The normalization convention $(1/192)(\mathrm{tr}\,R^4+\tfrac14(\mathrm{tr}\,R^2)^2)$ is the convention adopted in this paper. (c) The graph-theoretic interpretation of $\mathrm{tr}\,R^2$/$\mathrm{tr}\,R^4$ (D1) is a dictionary postulate---``$\mathrm{tr}\,R^4$ = spectral product'' is a notational continuation (not a quartic trace), as noted in the notation table.
+\end{remark}
+
+\subsection{The state count (recap of Theorem 3.5)}
+
+$256 = 2^E$ and the nine-row mapping are in Theorem 3.5. Two companion counts are recorded here: $2\tau = 58$ (the double sector), $V_4\tau = 116 = 4\tau$ (the principal candidate for the D-brane count, see \S4.6), $2^E = 256$, $6\tau = 174$---all five counts are exact integers.
+
+\subsection{The KK tower (input data; dictionary D4)}
+
+\begin{proposition}[KK tower]
+The model tower $m_n^2 = n^2/\delta^2$ corresponds level by level to the string-theoretic formula $m^2 = (N-a)/\alpha'$ under $\alpha' = \delta^2$, $N-a = n^2$ ($n = 0..10$):
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrcrrr}
+\toprule
+$n$ & $m_n^2 = n^2/\delta^2$ & $N-a$ & & $n$ & $m_n^2$ & $N-a$\\
+\midrule
+0 & 0.000000 & 0 & & 6 & 300.899500 & 36\\
+1 & 8.358319 & 1 & & 7 & 409.557652 & 49\\
+2 & 33.433278 & 4 & & 8 & 534.932444 & 64\\
+3 & 75.224875 & 9 & & 9 & 677.023874 & 81\\
+4 & 133.733111 & 16 & & 10 & 835.831944 & 100\\
+5 & 208.957986 & 25 & & & &\\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{proposition}
+
+\begin{remark}
+$1/\delta^2 = 8.3583194383$ (4-digit $\delta$ calibration; the canonical calibration value is $8.3582977$; the choice among calibrations is left to \S6.2 O9). $\delta_{\mathrm{eff}}$ calibration ($\delta_{\mathrm{eff}}=10/29$): $n=1$: $1/\delta_{\mathrm{eff}} = 2.9 = \tau/10$, $n=10$: $10/\delta_{\mathrm{eff}} = 29 = \tau$. The dynamics of KK reduction and the relation $g_s=R/\sqrt{\alpha'}$ are external standard knowledge [7, 8]; the model inputs ($\delta$, $g_s$, the tower shape) are documented values; $\sqrt{\alpha'_{\mathrm{eff}}} = \delta/g_s = 4.9780487\ldots$ (see \S2.3).
+\end{remark}
+
+\subsection{Veneziano-type trajectory (conjectural)}
+
+The model trajectory $\alpha(s) = \alpha_0 + \alpha' s$ ($\alpha' = \delta^2$). Pole correspondence: $\alpha(s)=N \Longleftrightarrow s=(N-\alpha_0)/\delta^2$, which coincides as a set with the tower $m_n^2=n^2/\delta^2$ if and only if $N-\alpha_0 = n^2$ (exact same set). \textbf{$\alpha_0$ is not yet determined}: the candidates $\{0, -3\}$ stand side by side (the $\alpha_0=0$ line: a massless pole at $n=0$; the $\alpha_0=-3$ line: the $9=9$ closure at the reference point $(N,a)=(6,3)$; both lines have support within the model, with no independent $\le1\times10^{-6}$ discriminating power). The Veneziano amplitude itself and the $\Gamma$-function residue items are external standard knowledge [7]. $\to$ Open Problem O2 (\S6.2).
+
+\subsection{The D-brane count (conjectural)}
+
+\begin{proposition}[three independent derivations of $116=4\tau$]
+The model version of the D-brane count = tree $\times$ sector $= \tau\times V_4 = 29\times4 = \mathbf{116 = 4\tau}$. The three derivations give the same value:
+\begin{enumerate}[label=(\roman*)]
+\item weighted matrix-tree: $\det'(L_{|v|}) = \tau\cdot\prod_v |v_v| = 29\cdot(1\cdot1\cdot2\cdot1\cdot1\cdot2) = 116$;
+\item spectral identity: $\prod_{\lambda\neq0}\lambda(L^*) = F\cdot\tau = 116$ (Corollary 4.2(iii));
+\item $6\tau-2\tau = 174-58 = 116$ (Corollary 4.2(i)(ii)).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}
+The strict BPS/D-brane counting formula ($I_{12}$/index type) is external standard knowledge; ``tree $\times$ sector'' is a model combinatorial candidate (this paper makes no ruling).
+\end{remark}
+
+\subsection{Modular-group lattice points (input data; the $\partial F$ interpretation is conjectural)}
+
+Take the boundary $\partial F$ of the fundamental domain $F = \{\,|\tau|\ge1,\ |\mathrm{Re}\,\tau|\le1/2\,\}$ of $SL(2,\mathbb{Z})$, with $S:\tau\to-1/\tau$ and $T:\tau\to\tau+1$. The documented lattice-point set:
+\[
+P = \{29,\ 30,\ 31,\ 32,\ -1/29,\ -1/30,\ -1/31,\ -1/32,\ 28/29,\ 29/30,\ -29/28,\ -30/29,\ -28/29,\ -29/30\} \qquad \text{(14 points)}.
+\]
+
+\begin{remark}
+All 14 points satisfy $S^2=\mathrm{id}$ and $(ST)^3=\mathrm{id}$ (exact fraction computations); the fixed points $S(i)=i$ ($|\text{difference}|=0$) and $ST(\rho)=\rho$ ($|\text{difference}|\le4\times10^{-16}$). The comparison of the geometric quantities of $\partial F$ ($i$, $\rho$, arc length $\pi/6$, horocycle $\sqrt3/2$, cusp $i\infty$) with $\kappa$ has no $\le1\times10^{-6}$ match (see \S6.1 L3). The interpretation ``$\partial F$ = absorbing surface'' is conjectural.
+\end{remark}
+
+\section{Falsification criteria}
+
+The criteria are uniformly of the form ``prediction P + falsification condition K'': $K$ triggered $\Longrightarrow$ the model is disqualified. Conjectural-type criteria carry in addition a \textbf{reinstatement condition}: when a mismatch can be attributed to an auxiliary assumption rather than to the core prediction, the criterion may become effective again after correction. C1--C4 are hard predictions of the model (independently computable); C5--C7 are conjectural interpretations (each with a conditional falsification and a reinstatement condition).
+
+\paragraph*{C1 (the $\sqrt7$ form of the dual spectrum).} P: for the planar dual $G^*$ of the graph $G$ stated in \S2.1, an independent numerical spectral computation must reproduce $\mathrm{Spec}(L^*) = \{0,\ 6-\sqrt7,\ 4,\ 6+\sqrt7\}$ (high-precision values $6-\sqrt7=3.3542486889354093$, $6+\sqrt7=8.6457513110645898$). K: $|\mu_2-(6-\sqrt7)| > 1\times10^{-6}$. Current status: exact algebraic proof (Theorem 3.1), not a fit.
+
+\paragraph*{C2 (closure of the $\partial F$ lattice points).} P: for the 14 lattice points of $P$, $S^2=\mathrm{id}$ and $(ST)^3=\mathrm{id}$ hold exactly. K: any single point fails (residual $> 1\times10^{-12}$). Current status: 14/14 hold (Remark 4.4). Note: this criterion tests the closure of the lattice points under the modular group action; the interpretation ``$\partial F$ = absorbing surface'' is conjectural.
+
+\paragraph*{C3 (the calibration window of $\kappa$).} P: $\kappa = 8/9 - \delta/g_s$ ($g_s=e^{-8/3}$), evaluated at the four calibrations of $\delta$ (canonical 0.3458924496 / family-table 0.345869 / box-wall 0.3470131155 / 4-digit documented 0.345892), takes values in the window \textbf{$[-4.105295,\ -4.089160]$}; any independently determined $\kappa$ (once it exists) must fall in this window. K: an independent value of $\kappa$ falls outside the window (beyond the whole set of the four calibration values). Current status: no independent value of $\kappa$ yet exists (the geometric quantities of $\partial F$ have no $\le1\times10^{-6}$ match with $|\kappa|$)---this is a conditional criterion; it takes effect once an independent $\kappa$ appears.
+
+\paragraph*{C4 (12 windows = 6$\times$2).} P: the frequency-window structure of the model $= 6$ spectral intervals (Voronoi midpoint boundaries) $\times$ the $\{+1,-1\}$ double layer $= 12 = 2V$ windows. K: any independent enumeration yields a number of windows $\neq 12$ or a non-$6\times2$ structure. Note: the falsifiable content of this criterion is limited to the window count and the $6\times2$ structure themselves; this paper does not use it to claim biophysical content.
+
+\paragraph*{C5 (winding number, conjectural).} P: the winding number $n(t) = \omega t/(2\pi) = \delta t$ ($\omega=2\pi\delta$, exact arithmetic). K (conditional): if the correspondence ``integer winding $\leftrightarrow$ tower quantum number'' is independently negated (the winding structure at $t=m/\delta$ is negated), this interpretation is disqualified. Current status: $n(t)=\delta t$ is an exact fact; the quantization is not established (\S6.1 L5).
+
+\paragraph*{C6 (two bridges = the two sides of a M\"obius sheet, conjectural).} P: the $\kappa$/$\delta$ bridge and the 1-bridge are the two sides of a single sheet, the twisted connection being the sign flip of $\kappa$ ($-4.0892 \leftrightarrow +4.0892$). K: the structure sharing $\delta$ is negated. Current status: the $\pm\kappa$ numerical pair is an exact fact; the M\"obius interpretation has no independent discriminating criterion (\S6.2).
+
+\paragraph*{C7 (the 12th dimension = 11+1, conjectural).} P: the 11-dimensional structure ($V_4\oplus\Lambda^2 V_4\oplus 1 = 4+6+1$) + the 0-dimensionalization point of the bridge = 12 dimensions. K: the 11-dimensional structure is negated. Current status: $12=11+1$ is an arithmetic fact; the 0-dimensionalization interpretation is conjectural (\S6.2).
+
+\section{Limitations and open problems}
+
+\subsection{Limitations (itemized)}
+
+\paragraph*{L1 ($Q^2=0$ not established):} the candidate SUSY generator $Q=\begin{bmatrix}0&d\\d^\dagger&0\end{bmatrix}$ satisfies $\{Q,Q^\dagger\}=L$ on the vertex block; but an explicit proof of $Q^2=0$ has not been established.
+
+\paragraph*{L2 ($\alpha_0$ undecided):} the intercept candidates $\{0, -3\}$ of the trajectory $\alpha(s)=\alpha_0+\delta^2 s$ stand side by side, with no independent $\le1\times10^{-6}$ discriminating power (\S4.5).
+
+\paragraph*{L3 (interpretation of $\kappa$ pending):} $\kappa=-4.0891598$ (4-digit $\delta$ calibration) is negative; the three candidate interpretations (sign convention / anti-damping / negative vacuum) have no discriminating criterion; $|\kappa|$ has no $\le1\times10^{-6}$ match with the documented quantities or with the geometric quantities of $\partial F$.
+
+\paragraph*{L4 (calibration of $\delta$ undecided):} the canonical and the 4-digit calibrations coexist, and the refinement has not yet propagated downstream ($\delta^2$, tower, $\kappa$); the anchoring of the constant 8/9 is thereby also pending (\S2.3; \S6.2 O4/O9).
+
+\paragraph*{L5 (winding-number quantization not established):} $n(t)=\delta t$ is an exact fact; the correspondence integer winding $\leftrightarrow$ tower quantum number is not established.
+
+\paragraph*{L6 (five functional roles sharing one carrier):} the five functional-role interpretations of $\delta$ (loop coefficient / tower scale / mirror scale / coupling item / $\ldots$) share the single carrier $\delta$, with no independent discrimination among the interpretations.
+
+\paragraph*{L7 (the prefactor of $\Gamma$):} $\Gamma = A\cdot e^{-16/3}$, with $A$ undetermined.
+
+\paragraph*{L8 (status of the dictionary):} D1--D4 are correspondence postulates, not derivations; the uniqueness of the choice of the graph is not proved (see O6).
+
+\paragraph*{L9 (the Fermi surface $\mu$):} $\mu=-1/4$ is a documented value whose physical role is undetermined (the only known reading is $\mu=V_{\mathrm{well}}/4$).
+
+\paragraph*{L10 (scope of literature checks):} citations of external standard knowledge are at the chapter/section level of the textbooks; page-level checks of a few citations have not been completed.
+
+\paragraph*{L11 (the M\"obius and 12th-dimension interpretations):} both the M\"obius interpretation and the 12th-dimension interpretation of the two bridges are conjectural, with no independent discriminating criterion (see C6, C7).
+
+\subsection{Open problems (each with a reinstatement condition)}
+
+\paragraph*{O1 (cross relations):} the cross relations of the generators $S/T/\iota/m$ (conjectural). Reinstatement condition: explicit computation of the cross relations $\le1\times10^{-12}$.
+
+\paragraph*{O2 (determination of $\alpha_0$):} an independent criterion for $\alpha_0\in\{0,-3\}$ (the unitarity bound favors 0; the reference line favors $-3$). Reinstatement condition: a new independent $\le1\times10^{-6}$ criterion.
+
+\paragraph*{O3 (an independent source for the discriminating criterion):} an independent derivation of $\delta$ (the three existing candidate derivations have no match). Reinstatement condition: a $\le1\times10^{-6}$ derivation not containing the defining relation of $\delta$ achieves a match.
+
+\paragraph*{O4 (physical interpretation and re-anchoring of $\kappa$):} interpretation of the negative $\kappa$; whether $\kappa$ should be re-anchored as $S_0^2-\delta/g_s$ ($=2.1331\ldots$) or otherwise. Reinstatement condition: an independent discriminating criterion.
+
+\paragraph*{O5 (determination of $A$):} the prefactor $A$ of $\Gamma$. Reinstatement condition: an independent determination of $A$.
+
+\paragraph*{O6 (uniqueness of the graph family):} does the family of necessary conditions \{connected planar, $V-E+F=2$, $\tau=29$, $\lambda=3$\} determine $G$ uniquely? Not proved. Reinstatement condition: a proof of necessity and sufficiency or a counterexample.
+
+\paragraph*{O7 (winding-number quantization):} $n(t)=\delta t$ and the quantization condition for integer winding. Reinstatement condition: the quantization criterion passes independently.
+
+\paragraph*{O8 ($Q^2=0$):} a proof that the square of $Q$ vanishes explicitly. Reinstatement condition: explicit computation $\le1\times10^{-12}$.
+
+\paragraph*{O9 (the ruling on the $\delta$ calibrations):} whether the canonical calibration propagates downstream ($\delta^2$, tower, $\kappa$) (see L4). Reinstatement condition: a propagation scheme for the calibrations is fixed.
+
+\paragraph*{O10 (the IIB/T-duality/M-theory side):} the topological exchanges (Het rank $16=2E$, Type I $\Omega$ = mirror order 2, IIB mirror = T-duality) are conjectural, awaiting independent tests. Reinstatement condition: independent computations pass.
+
+\section{Discussion}
+
+\subsection{What this paper establishes}
+
+Three things are established, of different epistemological status, to be stated separately. (i) \textbf{Purely mathematical items (theorems)}: for an explicitly written planar graph $G$, the dual spectrum, the index, the conservation of the tree number, and the spectral identities ($174=6\tau$, $116=4\tau$, $58=2\tau$, $13=2V+1$, $e_5=174$) all hold exactly (Chapters 3 and 4). This part does not depend on any string-theoretic content and can be independently verified by any reader. (ii) \textbf{Arithmetic items (input data)}: WKB $S_0=8/3$, $g_s=e^{-8/3}$, $X_8=119/96$, the nine-row sum $256=2^E$, the level-by-level closure of the KK tower, and all 14 $\partial F$ lattice points hold---all explicit accounting, no fitting. (iii) \textbf{Dictionary items (postulates)}: D1--D4 match the string-theoretic objects of (ii) with the graph-theoretic objects of (i). This is the only novelty of the paper, and the only place where it can go wrong---hence the whole is placed in falsifiable status through the criteria of Chapter 5.
+
+\subsection{Relation to the literature (a comparative self-critique)}
+
+This paper does not claim: that the graph is derived from string theory (no such derivation exists); that the graph is unique (O6 not proved); that the double well is the microscopic potential (\S1.2(ii) states it is only of the same form); that the GS mechanism is derived by the model (Remark 4.1). What this paper claims is only: \textbf{there exists a consistent dictionary with very few inputs (one graph + one potential + one family of documented constants), very many outputs (256/119/96/116/174/58/tower/lattice points), and every output independently falsifiable}. This status is close to the ``combinatorial mirror symmetry'' class of work in the literature (the direction of [4]), but this paper aligns multiple rows of string-theoretic counts at once with all spectral invariants of a single small graph, and replaces fitting claims with falsification conditions---this is a publishable posture, provided readers and authors jointly accept all limitations of Chapter 6.
+
+\subsection{What this paper does not establish (abstract-level honesty)}
+
+The determination of $\alpha_0$, $Q^2=0$, the interpretation of $\kappa$, the winding-number quantization, the M\"obius/12th-dimension interpretations, the prefactor of $\Gamma$, an independent source of $\delta$, and the uniqueness of the graph---all eight items are open (\S6.2). The position of this paper: the open status of these eight items constitutes a ``do-not-claim'' list---anywhere a conjectural item is stated as a conclusion is to be regarded as a violation of the honesty convention of this paper.
+
+\subsection{Future work}
+
+By priority: (1) O6 (graph uniqueness)---it decides whether the model is forced by the data or hand-picked; it is the first priority. (2) O3 (independent source of $\delta$)---$\delta$ is the pivotal parameter of the dictionary; without an independent source the dictionary remains suspended. (3) O2/O4 ($\alpha_0$ and $\kappa$)---the two most direct discrimination lines. (4) Once an independent $\kappa$ appears, C3 takes effect immediately. (5) Generalizations of the graph family (V/E/F parameter families, non-planar graphs) to test whether the $256=2^E$-type correspondence is a family phenomenon. (6) Parallel tests on the IIB/T-duality side and the M-theory side (O10).
+
+\appendix
+\setcounter{section}{2}
+
+\section{Notation table (unified throughout)}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Symbol & Meaning & Location\\
+\midrule
+$G$, $G^*$ & the original graph ($V=6$, $E=8$, $F=4$) and its planar dual multigraph & \S2.1\\
+$V$, $E$, $F$ & numbers of vertices/edges/faces: 6 / 8 / 4 & \S2.1\\
+$L$, $L^*$ & Laplacians of $G$ and $G^*$ & Definition 2.2\\
+$\lambda_i$, $\mu_i$ & eigenvalues of $L$ and $L^*$ & \S2.1/Theorem 3.1\\
+$q(\lambda)$ & the quartic factor $\lambda^4-13\lambda^3+58\lambda^2-102\lambda+58$ of the nonzero spectrum of $G$ & \S2.1\\
+$\mathrm{Spec}(\cdot)$ & spectrum (with multiplicity) & Theorem 3.1\\
+$\tau(G)$, $\tau$ & spanning-tree number $= 29$ & Theorem 3.3\\
+$e_k(L)$, $c_k(L^*)$ & characteristic-polynomial coefficients ($e_5(L)=174$, $c_1(L^*)=116$, $c_2(L^*)=77$) & Theorem 3.1/Corollary 4.2\\
+$V(\lambda)$ & double-well potential $\lambda^4/4-\lambda^2$; wells $\pm\sqrt2$ ($V=-1$), barrier 0 & Definition 2.3\\
+$\mu$ & Fermi surface $= -1/4$ (documented value) & Definition 2.3/\S6.1 L9\\
+$S_0$ & well-to-well WKB instanton action $= 8/3$ & Proposition 2.4\\
+$g_s$ & string coupling $= e^{-8/3} = 0.0694834512228015$ & Definition 2.5\\
+$\delta$ & loop coefficient $= 0.345892$ (4-digit); canonical $0.3458924496$ & Definition 2.6\\
+$\delta_{\mathrm{eff}}$ & effective calibration $10/29$ & \S4.4\\
+$\delta^2=|F\wedge *F|$ & documented squared field strength $0.119641275664$ & Definition 2.6/D2\\
+$F$, $*F$, $A$, $j$ & field strength, Hodge dual, gauge potential $A=(0,0,0,1)$, current $j$ & \S2.4 D2\\
+$\sigma$ & sector sign $\pm1$; $S=\sigma$ & Proposition 3.4\\
+$\kappa$ & $8/9 - \delta/g_s = -4.0891598$ (4-digit $\delta$ calibration) & Definition 2.7\\
+$\sqrt{\alpha'_{\mathrm{eff}}}$ & $\delta/g_s = 4.9780487\ldots$ (4-digit $\delta$ calibration) & \S2.3\\
+$\alpha'$, $\alpha_0$, $\alpha(s)$ & Regge slope $\delta^2$, intercept (candidates $\{0,-3\}$), trajectory & \S4.5\\
+$m_n$ & KK tower masses $m_n^2 = n^2/\delta^2$ & \S4.4\\
+$X_8$ & $(1/192)(\mathrm{tr}\,R^4+\tfrac14(\mathrm{tr}\,R^2)^2) = 119/96$ & \S4.2\\
+$\mathrm{tr}\,R^2$, $\mathrm{tr}\,R^4$ & dictionary notation: $\mathrm{tr}\,L=16=2E$; $\prod_{\lambda\neq0}\lambda(L)=174=6\tau$ (not a quartic trace) & D1\\
+$h^0$, $h^1$, $\mathrm{Ind}$ & Betti numbers and index of the graph cochain complex $= V-E = -2$ & Theorem 3.2\\
+$C(n,k)$ & binomial coefficient (edge-subset count) & Theorem 3.5\\
+$\partial F$, $S$, $T$ & boundary of the $SL(2,\mathbb{Z})$ fundamental domain; $\tau\to-1/\tau$; $\tau\to\tau+1$ & \S4.7\\
+$V_4$, $\mathbb{Z}_2$ & four-sector $(\mathbb{Z}_2)^2$ and two-sector & \S4.6\\
+$Q$ & candidate SUSY generator $\bigl[\begin{smallmatrix}0&d\\d^\dagger&0\end{smallmatrix}\bigr]$ & \S6.1 L1\\
+$\Gamma$, $A$ & $\Gamma=A\cdot e^{-16/3}$, $A$ undetermined & \S6.1 L7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1}
+G. Kirchhoff, \"Uber die Aufl\"osung der Gleichungen, auf welche man bei der Untersuchung der linearen Verteilung galvanischer Str\"ome gef\"uhrt wird, \emph{Ann. Phys. Chem.} \textbf{72} (1847) 497--508. (Original source of the matrix-tree theorem.)
+
+\bibitem{2}
+N. Biggs, \emph{Algebraic Graph Theory}, 2nd ed., Cambridge University Press, 1993. (Laplacian, matrix-tree theorem, conservation of $\tau$ under planar duality.)
+
+\bibitem{3}
+C. Godsil, G. Royle, \emph{Algebraic Graph Theory}, GTM 207, Springer, 2001. (Same as [2].)
+
+\bibitem{4}
+K. Hori, S. Katz, A. Klemm, R. Pandharipande, R. Thomas, C. Vafa, R. Vakil, E. Zaslow, \emph{Mirror Symmetry}, Clay Mathematics Monographs 1, AMS, 2003. (Background on mirror symmetry and the combinatorial/tropical-geometry direction.)
+
+\bibitem{5}
+L. D. Landau, E. M. Lifshitz, \emph{Quantum Mechanics}, 3rd ed., Pergamon, 1977, \S50. (WKB and barrier penetration.)
+
+\bibitem{6}
+S. Coleman, \emph{Aspects of Symmetry}, Cambridge University Press, 1985. (Standard treatment of instantons and the double well.)
+
+\bibitem{7}
+J. Polchinski, \emph{String Theory}, Vol. II, Cambridge University Press, 1998. (IIA massless spectrum, D-branes, KK reduction $g_s=R/\sqrt{\alpha'}$, Veneziano.)
+
+\bibitem{8}
+M. B. Green, J. H. Schwarz, E. Witten, \emph{Superstring Theory}, Vol. 2, Cambridge University Press, 1987. (GS anomaly-cancellation mechanism and invariant-polynomial conventions.)
+
+\bibitem{9}
+T. M. Apostol, \emph{Modular Functions and Dirichlet Series in Number Theory}, 2nd ed., GTM 41, Springer, 1990. (Fundamental domain $\partial F$ of $SL(2,\mathbb{Z})$, generators $S$/$T$.)
+
+\end{thebibliography}
+
+\end{document}
